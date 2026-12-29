@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glasseye-bbp"
+version = "0.1.0"
+description = "Registry, loaders and CLI for the GlassEye BBP/VDP LoRA adapter (v1) and its GGUF build"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "peft>=0.11",
+    "accelerate>=0.30",
+    "huggingface_hub>=0.23",
+    "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+gguf = ["llama-cpp-python>=0.2.80"]
+4bit = ["bitsandbytes>=0.43"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+glasseye-bbp = "glasseye_bbp.cli:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/cyberviser/glasseye-bbp-v1"
+Models = "https://huggingface.co/cyberviser"
+
+[tool.setuptools.packages.find]
+include = ["glasseye_bbp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

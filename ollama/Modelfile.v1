@@ -1,0 +1,5 @@
+# GlassEye BBP/VDP v1 (Q4_K_M), from https://huggingface.co/cyberviser/glasseye-bbp-v1-gguf
+# Create with: ollama create glasseye-bbp-v1 -f Modelfile.v1
+FROM ./glasseye-bbp-v1-q4_k_m.gguf
+PARAMETER temperature 0.8
+PARAMETER top_p 0.95
