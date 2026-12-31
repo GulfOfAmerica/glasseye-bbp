@@ -2,6 +2,11 @@
 
 All notable changes to this repository are documented here.
 
+## [Unreleased]
+
+### Added
+- Optional v2 LoRA adapter from `cyberviser/glasseye-bbp-v2` and its `GLASSEYE` mirror, with clear errors for unavailable v2 GGUF operations. The default remains v1.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

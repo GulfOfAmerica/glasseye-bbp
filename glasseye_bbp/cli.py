@@ -12,7 +12,7 @@ from .registry import LATEST, get_version, list_versions
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="glasseye-bbp",
-        description="Run the GlassEye BBP/VDP LoRA adapters (v1-v6) and their Q4_K_M GGUF builds.",
+        description="Run the GlassEye BBP/VDP LoRA adapters (v1, v2) and the v1 Q4_K_M GGUF build.",
     )
     p.add_argument("--version", action="version", version=f"glasseye-bbp {__version__}")
     sub = p.add_subparsers(dest="command")
@@ -23,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     info.add_argument("model_version", nargs="?", default=LATEST)
 
     gen = sub.add_parser("generate", help="generate text with one version")
-    gen.add_argument("-v", "--model-version", default=LATEST, help="v1 or latest (default: latest)")
+    gen.add_argument("-v", "--model-version", default=LATEST, help="v1, v2 or latest (default: v1)")
     gen.add_argument("-p", "--prompt", required=True)
     gen.add_argument("-s", "--system", default=None)
     gen.add_argument(
@@ -56,8 +56,12 @@ def build_parser() -> argparse.ArgumentParser:
 def _print_version(v) -> None:
     print(f"{v.name}: {v.notes}")
     print(f"  adapter: https://huggingface.co/{v.adapter_repo}  (base {v.base_model})")
-    print(f"  gguf:    https://huggingface.co/{v.gguf_repo}  ({v.gguf_file})")
-    print(f"  mirrors: https://huggingface.co/{v.adapter_mirror} , https://huggingface.co/{v.gguf_mirror}")
+    if v.gguf_repo:
+        print(f"  gguf:    https://huggingface.co/{v.gguf_repo}  ({v.gguf_file})")
+        print(f"  mirrors: https://huggingface.co/{v.adapter_mirror} , https://huggingface.co/{v.gguf_mirror}")
+    else:
+        print("  gguf:    not published")
+        print(f"  mirrors: https://huggingface.co/{v.adapter_mirror}")
 
 
 def main(argv: list[str] | None = None) -> int:

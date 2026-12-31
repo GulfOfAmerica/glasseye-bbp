@@ -108,9 +108,11 @@ def download_gguf(
     version: str | BBPVersion, mirror: bool = False, local_dir: str | None = None
 ) -> str:
     """Download the Q4_K_M GGUF for `version` from Hugging Face; return its local path."""
+    v = version if isinstance(version, BBPVersion) else get_version(version)
+    v.require_gguf()
+    assert v.gguf_repo is not None and v.gguf_file is not None
     from huggingface_hub import hf_hub_download
 
-    v = version if isinstance(version, BBPVersion) else get_version(version)
     repo = v.gguf_mirror if mirror else v.gguf_repo
     return hf_hub_download(repo_id=repo, filename=v.gguf_file, local_dir=local_dir)
 
@@ -150,6 +152,7 @@ def generate_gguf(
 def modelfile_text(version: str | BBPVersion, gguf_path: str | None = None) -> str:
     """Ollama Modelfile for a version. Defaults to the downloaded GGUF filename."""
     v = version if isinstance(version, BBPVersion) else get_version(version)
+    v.require_gguf()
     src = gguf_path or f"./{v.gguf_file}"
     return (
         f"# GlassEye BBP/VDP {v.name} (Q4_K_M), from https://huggingface.co/{v.gguf_repo}\n"
@@ -163,6 +166,7 @@ def modelfile_text(version: str | BBPVersion, gguf_path: str | None = None) -> s
 def write_modelfile(version: str, gguf_path: str | None, out: str | None = None) -> str:
     v = get_version(version)
     out = out or f"Modelfile.{v.name}"
+    text = modelfile_text(v, gguf_path)
     with open(out, "w") as f:
-        f.write(modelfile_text(v, gguf_path))
+        f.write(text)
     return os.path.abspath(out)
