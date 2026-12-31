@@ -23,10 +23,10 @@ from glasseye_bbp.registry import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_one_version_registered():
-    assert sorted(VERSIONS) == ["v1"]
+def test_versions_registered():
+    assert sorted(VERSIONS) == ["v1", "v2"]
     assert LATEST == "v1"
-    assert [v.version for v in list_versions()] == [1]
+    assert [v.version for v in list_versions()] == [1, 2]
 
 
 @pytest.mark.parametrize("n", [1])
@@ -58,7 +58,7 @@ def test_normalize_version(raw, expected):
     assert normalize_version(raw) == expected
 
 
-@pytest.mark.parametrize("bad", ["v0", "v2", "foo", "", "v1-awq"])
+@pytest.mark.parametrize("bad", ["v0", "v3", "foo", "", "v1-awq"])
 def test_unknown_version_rejected(bad):
     with pytest.raises(ValueError):
         normalize_version(bad)

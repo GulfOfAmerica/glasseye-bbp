@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "glasseye-bbp"
 version = "0.1.0"
-description = "Registry, loaders and CLI for the GlassEye BBP/VDP LoRA adapter (v1) and its GGUF build"
+description = "Registry, loaders and CLI for the GlassEye BBP/VDP LoRA adapters (v1, v2) and the v1 GGUF build"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
